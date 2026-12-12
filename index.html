@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <meta name="description" content="Sua filmoteca pessoal para guardar filmes, registrar sessões e escolher o próximo título.">
+  <link rel="icon" type="image/svg+xml" href="assets/moviemag-mark.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>MovieMag — sua filmoteca pessoal</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#inicio" aria-label="MovieMag início">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span><strong>movie<span>mag</span></strong><small>SUA FILMOTECA PESSOAL</small></span>
+      </a>
+      <div class="side-caption">MINHA SESSÃO</div>
+      <nav class="primary-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>Visão geral</span></button>
+        <button class="nav-item" data-page="catalog"><span class="nav-icon">▦</span><span>Meu catálogo</span><span class="nav-count" id="nav-total">0</span></button>
+        <button class="nav-item" data-page="watchlist"><span class="nav-icon">◷</span><span>Quero assistir</span><span class="nav-count" id="nav-watchlist">0</span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Organizar</span></button>
+      </nav>
+      <div class="side-divider"></div>
+      <div class="side-caption side-caption-row"><span>GÊNEROS</span><button id="add-genre-open" aria-label="Adicionar gênero">＋</button></div>
+      <div class="genre-nav" id="genre-nav"></div>
+      <div class="sidebar-bottom">
+        <div class="side-note"><span class="note-mark">✳</span><strong>Uma boa história<br>sempre fica com a gente.</strong><small>Seu próximo filme está<br>mais perto do que parece.</small></div>
+        <div class="profile-row"><span class="profile-avatar">MM</span><span><strong>Minha filmoteca</strong><small>Coleção pessoal</small></span><button id="sidebar-settings" aria-label="Abrir configurações">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="breadcrumbs"><button class="mobile-menu" id="mobile-menu" aria-label="Abrir menu">☰</button><span>Minha filmoteca</span><b>›</b><strong id="breadcrumb-current">Visão geral</strong></div>
+        <div class="topbar-actions">
+          <form class="global-search" id="search-form" role="search"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="Buscar título, diretor, ator..." autocomplete="off" aria-label="Buscar no catálogo"><kbd>/</kbd></form>
+          <button class="icon-button" id="theme-toggle" title="Alternar tema" aria-label="Alternar tema">◐</button>
+          <span class="top-avatar" aria-label="Minha filmoteca">M</span>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-view shown" id="page-home">
+          <div class="page-heading home-heading">
+            <div><div class="eyebrow" id="today-label">SUA FILMOTECA · UM DIA DE CADA VEZ</div><h1>Uma boa história<br><em>sempre encontra espaço.</em></h1><p>Cuide dos filmes que já fazem parte de você — e escolha com calma o que vem depois.</p></div>
+            <div class="heading-actions"><button class="button button-outline" id="random-pick">✳ Me surpreenda</button><button class="button button-primary" data-action="add-movie"><span>＋</span> Adicionar filme</button></div>
+          </div>
+
+          <section class="featured-film" id="featured-film" aria-label="Sugestão da sua coleção"></section>
+
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-label">FILMES NO ACERVO <span class="stat-icon green">▦</span></div><strong id="stat-total">0</strong><small id="stat-total-note">Sua coleção inteira</small></article>
+            <article class="stat-card"><div class="stat-label">NA LISTA PARA VER <span class="stat-icon clay">◷</span></div><strong id="stat-watchlist">0</strong><small>Histórias esperando por você</small></article>
+            <article class="stat-card"><div class="stat-label">JÁ ASSISTIDOS <span class="stat-icon blue">✓</span></div><strong id="stat-watched">0</strong><small id="stat-sessions">Sessões registradas</small></article>
+            <article class="stat-card"><div class="stat-label">SUA NOTA MÉDIA <span class="stat-icon gold">★</span></div><strong id="stat-rating">—</strong><small>Entre os filmes avaliados</small></article>
+          </div>
+
+          <div class="home-columns">
+            <section class="paper-panel genre-panel"><header class="panel-heading"><div><div class="eyebrow">UM OLHAR DE PERTO</div><h2>Seu gosto em gêneros</h2></div><button class="text-button" data-page="catalog">Ver catálogo →</button></header><div id="genre-summary" class="genre-summary"></div></section>
+            <section class="paper-panel recent-panel"><header class="panel-heading"><div><div class="eyebrow">RECÉM-CHEGADOS</div><h2>Entraram na estante</h2></div><button class="text-button" data-page="catalog">Todos os filmes →</button></header><div id="recent-movies" class="recent-list"></div></section>
+          </div>
+          <section class="shelf-section"><header class="panel-heading"><div><div class="eyebrow">A PRÓXIMA SESSÃO</div><h2>Esperando na sua lista</h2></div><button class="text-button" data-page="watchlist">Abrir lista →</button></header><div id="watch-next" class="movie-shelf"></div></section>
+          <footer class="page-footer">MovieMag · histórias que merecem uma estante.</footer>
+        </section>
+
+        <section class="page-view" id="page-catalog">
+          <div class="page-heading compact-heading"><div><div class="eyebrow">TODA A SUA COLEÇÃO, EM UM SÓ LUGAR</div><h1>Meu catálogo</h1><p>Encontre um título, ajuste os detalhes ou descubra o que merece uma sessão.</p></div><div class="heading-actions"><button class="button button-outline" id="export-data">↥ Backup</button><button class="button button-primary" data-action="add-movie"><span>＋</span> Adicionar filme</button></div></div>
+          <div class="catalog-summary"><div><strong id="catalog-count">0 filmes</strong><span id="catalog-subcount"> na sua estante</span></div><button class="text-button" id="import-open">Importar arquivo ↑</button><input type="file" id="import-file" accept="application/json,.json" hidden></div>
+          <div class="catalog-toolbar"><label class="catalog-search"><span>⌕</span><input id="catalog-search" type="search" placeholder="Título, diretor, elenco ou gênero..." aria-label="Buscar filmes"><button id="clear-search" hidden aria-label="Limpar busca">×</button></label><div class="toolbar-controls"><select id="filter-genre" aria-label="Filtrar por gênero"><option value="">Todos os gêneros</option></select><select id="filter-rating" aria-label="Filtrar por nota"><option value="0">Qualquer nota</option><option value="3">3 estrelas ou mais</option><option value="4">4 estrelas ou mais</option><option value="5">5 estrelas</option></select><select id="sort-movies" aria-label="Ordenar filmes"><option value="recent">Adicionados recentemente</option><option value="title">Título A–Z</option><option value="year">Ano mais recente</option><option value="rating">Sua nota</option></select><button class="view-toggle" id="view-toggle" aria-label="Alternar visualização" title="Alternar visualização">☷</button></div></div>
+          <div class="status-tabs" id="status-tabs"><button class="status-tab active" data-status="all">Todos <span id="tab-all">0</span></button><button class="status-tab" data-status="watchlist">Quero assistir <span id="tab-watchlist">0</span></button><button class="status-tab" data-status="watching">Assistindo <span id="tab-watching">0</span></button><button class="status-tab" data-status="watched">Assistidos <span id="tab-watched">0</span></button></div>
+          <div id="movie-grid" class="movie-grid"></div><div class="empty-state" id="empty-state" hidden><span class="empty-icon">⌕</span><h2>Nenhum filme por aqui.</h2><p>Tente mudar a busca ou os filtros. Sua próxima descoberta pode estar logo ali.</p><button class="button button-outline" id="reset-catalog-filters">Limpar filtros</button></div>
+          <footer class="page-footer">Os filmes são seus. A organização também.</footer>
+        </section>
+
+        <section class="page-view" id="page-watchlist">
+          <div class="page-heading compact-heading"><div><div class="eyebrow">UM ENCONTRO MARCADO COM UMA HISTÓRIA</div><h1>Quero assistir</h1><p>Filmes guardados para a próxima vez que você perguntar “o que vamos ver?”</p></div><button class="button button-primary" data-action="add-movie"><span>＋</span> Guardar filme</button></div>
+          <div class="watchlist-note"><span>✳</span><div><strong>Escolha sem pressa.</strong><small>Use “Me surpreenda” na visão geral para sortear um título desta lista.</small></div><button class="text-button" id="random-watchlist">Sortear um filme →</button></div>
+          <div id="watchlist-grid" class="movie-grid"></div><div class="empty-state" id="watchlist-empty" hidden><span class="empty-icon">◷</span><h2>Sua lista está em branco.</h2><p>Adicione filmes que quer guardar para uma próxima sessão.</p><button class="button button-primary" data-action="add-movie">＋ Adicionar o primeiro filme</button></div>
+          <footer class="page-footer">Uma lista não é uma obrigação. É só uma boa possibilidade.</footer>
+        </section>
+
+        <section class="page-view" id="page-settings">
+          <div class="page-heading compact-heading"><div><div class="eyebrow">DO SEU JEITO</div><h1>Organizar a filmoteca</h1><p>Cuide das categorias, dos backups e da aparência da sua estante.</p></div></div>
+          <div class="settings-grid">
+            <section class="paper-panel settings-panel"><div class="settings-panel-title"><span class="settings-icon">◉</span><div><h2>Gêneros</h2><p>Os gêneros ajudam a encontrar o próximo filme pelo clima da sessão.</p></div></div><div id="settings-genres" class="settings-list"></div><form id="genre-form" class="inline-form"><input id="new-genre" maxlength="30" placeholder="Ex.: Documentário" aria-label="Novo gênero"><button class="button button-outline" type="submit">Adicionar gênero</button></form></section>
+            <section class="paper-panel settings-panel"><div class="settings-panel-title"><span class="settings-icon">↥</span><div><h2>Seus dados</h2><p>A filmoteca fica salva neste navegador. Faça backup para levá-la a outro lugar.</p></div></div><div class="data-actions"><button class="button button-outline" id="settings-export">Exportar filmoteca JSON</button><button class="button button-outline" id="settings-import">Importar um backup</button><button class="button button-danger-outline" id="restore-demo">Restaurar filmes de exemplo</button></div><p class="settings-footnote">Importar um backup substitui a filmoteca que está neste navegador.</p></section>
+            <section class="paper-panel settings-panel wide-settings"><div class="settings-panel-title"><span class="settings-icon">i</span><div><h2>Sobre o armazenamento</h2><p>Esta versão não precisa de conta e não envia sua filmoteca para um servidor. Filmes, notas e histórico de sessões ficam no armazenamento local do navegador.</p></div></div><div class="settings-disclosure"><span>Os dados não são sincronizados entre dispositivos.</span><span>Limpar os dados do navegador pode apagá-los.</span><span>Um backup JSON guarda filmes, gêneros e sessões de visualização.</span></div></section>
+          </div>
+          <footer class="page-footer">Feito para guardar histórias, não para complicar a escolha.</footer>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="movie-modal" hidden><section class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="movie-modal-title"><header class="modal-header"><div><div class="eyebrow">SUA ESTANTE PESSOAL</div><h2 id="movie-modal-title">Adicionar filme</h2><p>Preencha o que sabe. Os detalhes podem esperar.</p></div><button class="modal-close" data-close aria-label="Fechar">×</button></header><form id="movie-form"><input type="hidden" id="field-id"><div class="form-section-title">IDENTIFICAÇÃO</div><div class="form-grid"><label class="form-field span-two"><span>Título <b>*</b></span><input id="field-title" required maxlength="120" placeholder="Ex.: Central do Brasil"></label><label class="form-field"><span>Ano de lançamento</span><input id="field-year" type="number" min="1888" max="2100" placeholder="1998"></label><label class="form-field"><span>Duração em minutos</span><input id="field-runtime" type="number" min="1" max="999" placeholder="113"></label><label class="form-field"><span>Direção</span><input id="field-director" maxlength="120" placeholder="Quem dirigiu?"></label><label class="form-field"><span>Gênero principal</span><select id="field-genre"></select></label><label class="form-field span-two"><span>Elenco principal</span><input id="field-cast" maxlength="200" placeholder="Separe os nomes por vírgula"></label><label class="form-field"><span>Status</span><select id="field-status"><option value="watchlist">Quero assistir</option><option value="watching">Assistindo</option><option value="watched">Assistido</option><option value="stopped">Deixei para depois</option></select></label><label class="form-field"><span>Sua nota</span><select id="field-rating"><option value="">Sem nota ainda</option><option value="1">★☆☆☆☆ · 1</option><option value="2">★★☆☆☆ · 2</option><option value="3">★★★☆☆ · 3</option><option value="4">★★★★☆ · 4</option><option value="5">★★★★★ · 5</option></select></label><label class="form-field span-two"><span>Onde assistir (opcional)</span><input id="field-platform" maxlength="80" placeholder="Ex.: MUBI, Netflix, DVD..." ></label><label class="form-field span-two"><span>Cartaz (link opcional)</span><input id="field-poster" type="url" placeholder="https://..." ></label><label class="form-field span-two"><span>Sinopse ou suas anotações</span><textarea id="field-notes" rows="3" maxlength="1200" placeholder="Uma lembrança, uma indicação, o que você achou..."></textarea></label></div><p class="form-error" id="movie-error" role="status"></p><footer class="modal-actions"><button class="button button-text" type="button" data-close>Cancelar</button><button class="button button-primary" type="submit">Salvar filme</button></footer></form></section></div>
+
+  <div class="modal-backdrop" id="detail-modal" hidden><section class="modal detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="modal-close detail-close" data-close aria-label="Fechar">×</button><div id="detail-content"></div></section></div>
+  <div class="modal-backdrop" id="viewing-modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="viewing-title"><header class="modal-header"><div><div class="eyebrow">UMA NOVA SESSÃO</div><h2 id="viewing-title">Registrar que assisti</h2><p>Guarde a data, uma nota ou o que ficou com você.</p></div><button class="modal-close" data-close aria-label="Fechar">×</button></header><form id="viewing-form"><input id="viewing-movie-id" type="hidden"><label class="form-field"><span>Data da sessão</span><input id="viewing-date" type="date" required></label><label class="form-field"><span>Sua nota nesta sessão</span><select id="viewing-rating"><option value="">Sem nota</option><option value="1">★☆☆☆☆</option><option value="2">★★☆☆☆</option><option value="3">★★★☆☆</option><option value="4">★★★★☆</option><option value="5">★★★★★</option></select></label><label class="form-field"><span>O que ficou com você?</span><textarea id="viewing-note" rows="3" maxlength="800" placeholder="Impressões, companhia, uma cena... "></textarea></label><footer class="modal-actions"><button class="button button-text" type="button" data-close>Cancelar</button><button class="button button-primary" type="submit">Salvar sessão</button></footer></form></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

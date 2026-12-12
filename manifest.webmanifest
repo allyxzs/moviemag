@@ -1,0 +1,14 @@
+{
+  "name": "MovieMag — sua filmoteca pessoal",
+  "short_name": "MovieMag",
+  "description": "Guarde filmes, registre sessões e encontre a próxima história.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2eb",
+  "theme_color": "#263731",
+  "icons": [
+    { "src": "assets/moviemag-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
