@@ -23,7 +23,7 @@ O MovieMag usa uma paleta de papel, verde profundo e terracota. Os cartazes de d
 
 ### Passeio pela interface
 
-![GIF com a visão geral, o catálogo e o formulário de cadastro](assets/previews/moviemag-tour.gif)
+![GIF animado com a visão geral, o catálogo e o formulário de cadastro](https://raw.githubusercontent.com/allyxzs/moviemag/main/assets/previews/moviemag-tour.gif)
 
 > As imagens e o GIF são prévias estáticas do layout, geradas pelo script incluído em `scripts/`. A aplicação em si é renderizada pelo navegador a partir do HTML, CSS e JavaScript do projeto.
 
